@@ -1,0 +1,20 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @workout %>
+<h2>Sets</h2>
+
+<% @workout.workout_sets.includes(:exercise).order(:set_number).each do |set| %>
+  <p>
+    <%= set.exercise.name %> - Set <%= set.set_number %>:
+    <%= set.reps %> reps
+    <%= "@ #{set.weight} lb" if set.weight.present? %>
+  </p>
+<% end %>
+
+<p><%= link_to "Add a set", new_workout_set_path %></p>
+<div>
+  <%= link_to "Edit this workout", edit_workout_path(@workout) %> |
+  <%= link_to "Back to workouts", workouts_path %>
+
+  <%= button_to "Destroy this workout", @workout, method: :delete %>
+</div>

@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
-  root 'cars#index'
+  resources :workout_sets
+  resources :exercises
+  resources :workouts
+  root 'workouts#index'
   resources :cars
 end

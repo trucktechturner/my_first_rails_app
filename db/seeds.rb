@@ -1,7 +1,24 @@
-# This file should contain all the record creation needed to seed the database with its default values.
-# The data can then be loaded with the rails db:seed command (or created alongside the database with db:setup).
-#
-# Examples:
-#
-#   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
-#   Character.create(name: 'Luke', movie: movies.first)
+exercise_names = [
+  "Barbell Back Squat",
+  "Dumbbell Floor Press",
+  "One-Arm Dumbbell Row",
+  "Kettlebell Swing",
+  "Dead Bug",
+  "Barbell Romanian Deadlift",
+  "Barbell Overhead Press",
+  "Dumbbell Split Squat",
+  "Dumbbell Hammer Curl",
+  "Standing Calf Raise",
+  "Farmer Carry",
+  "Barbell Deadlift",
+  "Kettlebell Goblet Squat",
+  "Push-Ups",
+  "Barbell Bent-Over Row",
+  "Plank"
+]
+
+exercise_names.each do |name|
+  Exercise.find_or_create_by!(name: name)
+end
+
+puts "Exercises: #{Exercise.count}"

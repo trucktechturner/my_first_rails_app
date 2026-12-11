@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_011013) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_192821) do
   create_table "cars", force: :cascade do |t|
     t.string "make"
     t.string "model"
@@ -18,4 +18,33 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_011013) do
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
   end
+
+  create_table "exercises", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "workout_sets", force: :cascade do |t|
+    t.integer "workout_id", null: false
+    t.integer "exercise_id", null: false
+    t.integer "set_number"
+    t.integer "reps"
+    t.decimal "weight"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["exercise_id"], name: "index_workout_sets_on_exercise_id"
+    t.index ["workout_id"], name: "index_workout_sets_on_workout_id"
+  end
+
+  create_table "workouts", force: :cascade do |t|
+    t.date "performed_on"
+    t.string "day_type"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  add_foreign_key "workout_sets", "exercises"
+  add_foreign_key "workout_sets", "workouts"
 end

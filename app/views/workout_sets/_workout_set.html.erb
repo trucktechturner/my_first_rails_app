@@ -1,0 +1,27 @@
+<div id="<%= dom_id workout_set %>">
+  <div>
+    <strong>Workout:</strong>
+  <%= "#{workout_set.workout.performed_on} - Day #{workout_set.workout.day_type}" %>
+  </div>
+
+  <div>
+    <strong>Exercise:</strong>
+    <%= workout_set.exercise.name %>
+  </div>
+
+  <div>
+    <strong>Set number:</strong>
+    <%= workout_set.set_number %>
+  </div>
+
+  <div>
+    <strong>Reps:</strong>
+    <%= workout_set.reps %>
+  </div>
+
+  <div>
+    <strong>Weight:</strong>
+    <%= workout_set.weight %>
+  </div>
+
+</div>
